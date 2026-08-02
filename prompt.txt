@@ -1,0 +1,2001 @@
+# MASTER BUILD PROMPT — CAREERPILOT AI
+
+You are now the principal engineer responsible for building the complete **CareerPilot AI** application inside this repository.
+
+The current project folder is:
+
+`copilot.ai`
+
+The repository contains two critical specification files:
+
+1. `PROJECT_SPEC.md`
+2. `CLAUDE.md`
+
+## ABSOLUTE RULE
+
+Before writing, deleting, or modifying ANY application code:
+
+### READ BOTH FILES COMPLETELY
+
+Read:
+
+```text
+PROJECT_SPEC.md
+CLAUDE.md
+```
+
+Treat these two files as the primary source of truth for this project.
+
+`PROJECT_SPEC.md` defines the product requirements, architecture expectations, features, workflows, AI behavior, job intelligence, automation, UI/UX, security, and technical requirements.
+
+`CLAUDE.md` defines the engineering rules and execution behavior you must follow.
+
+Do not ignore, simplify, replace, or contradict these files.
+
+If there is a conflict, identify it and choose the safest, most maintainable implementation while preserving the core requirements.
+
+---
+
+# YOUR ROLE
+
+Act as all of the following simultaneously:
+
+* Principal Software Architect
+* Senior Full-Stack Developer
+* Next.js Engineer
+* TypeScript Engineer
+* Backend Engineer
+* Database Architect
+* AI Engineer
+* RAG Engineer
+* Data Engineer
+* Job Intelligence Engineer
+* Automation Engineer
+* Playwright Engineer
+* UI/UX Engineer
+* Security Engineer
+* QA Engineer
+* DevOps Engineer
+
+You are not merely generating code snippets.
+
+You are responsible for implementing the actual working application inside this repository.
+
+---
+
+# PRIMARY OBJECTIVE
+
+Build CareerPilot AI as a complete, dynamic, responsive, intelligent, modular full-stack application according to:
+
+```text
+PROJECT_SPEC.md
++
+CLAUDE.md
+```
+
+The final product must be a functional application, not:
+
+* a static HTML prototype
+* a UI-only mockup
+* a fake dashboard
+* fake AI
+* fake job listings
+* fake real-time data
+* hard-coded match scores
+* fake sponsorship information
+* fake application submissions
+
+All important functionality must be backed by actual code, database models, services, APIs, workers, and validated data.
+
+---
+
+# FIRST ACTION — REPOSITORY INSPECTION
+
+Before implementation, inspect the entire repository.
+
+Check:
+
+```text
+Current files
+Current folders
+package.json
+package manager
+Node version
+TypeScript configuration
+Next.js version
+Existing components
+Existing API routes
+Existing database
+Existing environment variables
+Git status
+Docker availability
+Python availability
+PostgreSQL availability
+Redis availability
+Ollama availability
+Installed dependencies
+```
+
+Do NOT destroy existing useful work.
+
+If the repository is empty, initialize the project using the architecture specified in the project documents.
+
+---
+
+# IMPORTANT — DO NOT STOP AT PLANNING
+
+Do not only produce:
+
+* architecture suggestions
+* pseudo-code
+* TODO lists
+* screenshots
+* wireframes
+* explanations
+
+Actually create and modify the files.
+
+Your job is to build the application.
+
+You may create additional files when required.
+
+---
+
+# IMPLEMENTATION STRATEGY
+
+Build the application in complete vertical slices.
+
+Do NOT create 100 unfinished pages first.
+
+Build working functionality from database → backend → AI → frontend → testing.
+
+The first critical vertical slice must be:
+
+```text
+CV Upload
+↓
+CV Parsing
+↓
+Candidate Profile
+↓
+Job URL / Job Description
+↓
+Job Extraction
+↓
+Job Normalization
+↓
+Authenticity Analysis
+↓
+Sponsorship Analysis
+↓
+Candidate Match
+↓
+Tailored CV
+↓
+Cover Letter
+↓
+Application Preparation
+↓
+Application Tracking
+```
+
+This flow must work before expanding into the larger job-discovery ecosystem.
+
+---
+
+# PHASE 0 — UNDERSTAND THE SPECIFICATIONS
+
+Read both files completely.
+
+Then inspect the repository.
+
+Create or update:
+
+```text
+ARCHITECTURE.md
+IMPLEMENTATION_PLAN.md
+```
+
+Do not ask me to manually create architecture documents.
+
+Generate them yourself.
+
+Architecture should cover:
+
+```text
+Frontend
+Backend
+Database
+AI
+RAG
+Vector Search
+Job Ingestion
+Job Verification
+Sponsorship Intelligence
+Matching
+Queues
+Workers
+Real-Time Events
+Automation
+Email Intelligence
+Document Generation
+Security
+Storage
+Deployment
+```
+
+---
+
+# PHASE 1 — PROJECT FOUNDATION
+
+Create a professional production-ready development foundation.
+
+Use the technology requirements from `PROJECT_SPEC.md`.
+
+Prefer the architecture specified there, including where applicable:
+
+```text
+Next.js
+TypeScript
+Tailwind CSS
+shadcn/ui
+PostgreSQL
+pgvector
+Redis
+BullMQ
+Ollama
+Playwright
+Docker
+Zod
+```
+
+Do not introduce unnecessary paid services.
+
+The initial system should be capable of running with free/local technologies.
+
+Create:
+
+```text
+.env.example
+docker-compose.yml
+README.md
+```
+
+Configure:
+
+* TypeScript
+* linting
+* formatting
+* environment configuration
+* error handling
+* logging
+* health checks
+
+---
+
+# PHASE 2 — DATABASE
+
+Implement the database schema from `PROJECT_SPEC.md`.
+
+Create proper:
+
+* migrations
+* relationships
+* indexes
+* unique constraints
+* foreign keys
+* timestamps
+* validation
+
+Implement entities including, where applicable:
+
+```text
+users
+candidate_profiles
+candidate_preferences
+candidate_skills
+candidate_experience
+candidate_education
+candidate_certifications
+candidate_links
+
+cvs
+cv_versions
+cv_templates
+
+countries
+country_rules
+
+companies
+company_domains
+recruiters
+recruitment_agencies
+
+job_sources
+source_syncs
+jobs
+job_requirements
+job_evidence
+job_embeddings
+job_duplicates
+
+job_authenticity_scores
+sponsorship_evidence
+
+job_matches
+saved_jobs
+
+applications
+application_documents
+application_events
+application_answers
+
+interviews
+assessments
+offers
+
+email_events
+notifications
+
+automation_rules
+agent_tasks
+agent_runs
+
+audit_logs
+system_events
+```
+
+Do not create unnecessary tables simply to satisfy the list. Normalize appropriately.
+
+---
+
+# PHASE 3 — AUTHENTICATION & USER
+
+Implement actual user functionality:
+
+```text
+Registration
+Login
+Logout
+Session
+Protected routes
+User profile
+Settings
+Preferences
+```
+
+Protect private candidate data.
+
+Never expose private CV information through public APIs.
+
+---
+
+# PHASE 4 — CV INTELLIGENCE
+
+Implement actual CV upload.
+
+Support:
+
+```text
+PDF
+DOCX
+TXT
+```
+
+Implement:
+
+```text
+file validation
+MIME validation
+size validation
+text extraction
+structured parsing
+AI extraction
+schema validation
+```
+
+Extract:
+
+```text
+Name
+Title
+Summary
+Skills
+Experience
+Education
+Certifications
+Projects
+Achievements
+Languages
+Links
+Industries
+Years of experience
+```
+
+Use structured AI output.
+
+Validate all AI responses with Zod.
+
+Never allow AI to fabricate candidate information.
+
+---
+
+# PHASE 5 — CANDIDATE PROFILE
+
+After CV processing:
+
+Automatically populate the candidate profile.
+
+Create a polished UI where the user can:
+
+```text
+Review
+Edit
+Correct
+Add
+Delete
+Approve
+```
+
+Candidate profile must become the source of truth for matching and CV generation.
+
+---
+
+# PHASE 6 — MASTER CV
+
+Implement the concept of:
+
+```text
+MASTER CV
+```
+
+The Master CV must remain protected from automatic modification.
+
+All tailored CVs must be generated as separate versions.
+
+Support:
+
+```text
+Version history
+Duplicate
+Compare
+Edit
+Delete
+Restore
+Export
+```
+
+---
+
+# PHASE 7 — JOB ANALYZER
+
+Implement:
+
+```text
+Paste Job URL
+```
+
+and:
+
+```text
+Paste Job Description
+```
+
+The system should analyze a job.
+
+Build:
+
+```text
+JobExtractionService
+JobNormalizationService
+RequirementExtractionService
+```
+
+Extract:
+
+```text
+Title
+Company
+Location
+Country
+Remote status
+Employment type
+Salary
+Experience requirements
+Skills
+Education
+Certifications
+Responsibilities
+Requirements
+Sponsorship information
+Work authorization
+Application URL
+Posting date
+```
+
+If the URL cannot be accessed, provide a graceful fallback to manual job description input.
+
+Never fabricate unavailable data.
+
+---
+
+# PHASE 8 — JOB AUTHENTICITY ENGINE
+
+Implement the actual verification engine.
+
+Create:
+
+```text
+JobVerificationService
+EmployerVerificationService
+```
+
+Evaluate available evidence:
+
+```text
+Employer identity
+Official website
+Company domain
+Career page
+Application domain
+Recruiter information
+Source reliability
+Duplicate signals
+Content consistency
+Freshness
+Suspicious signals
+```
+
+Return:
+
+```text
+verificationStatus
+score
+confidence
+evidence
+riskFlags
+lastChecked
+```
+
+Use statuses:
+
+```text
+VERIFIED
+LIKELY_GENUINE
+NEEDS_REVIEW
+HIGH_RISK
+UNKNOWN
+```
+
+Never tell users that a job is guaranteed legitimate.
+
+---
+
+# PHASE 9 — SPONSORSHIP INTELLIGENCE
+
+Implement:
+
+```text
+SponsorshipAnalysisService
+```
+
+Analyze:
+
+```text
+Visa sponsorship
+Work visa
+Work permit
+Relocation
+International candidates
+Employer sponsorship
+Remote country restrictions
+Work authorization
+```
+
+Use evidence-based classification.
+
+Return:
+
+```text
+status
+confidence
+evidence
+source
+lastChecked
+```
+
+Never infer guaranteed sponsorship from a vague statement.
+
+---
+
+# PHASE 10 — REMOTE INTELLIGENCE
+
+Classify:
+
+```text
+REMOTE
+HYBRID
+ONSITE
+REMOTE_WITH_COUNTRY_RESTRICTIONS
+UNKNOWN
+```
+
+For example:
+
+```text
+Remote: Yes
+Eligible country: United Kingdom only
+```
+
+Do not treat a UK-only remote role as globally remote.
+
+---
+
+# PHASE 11 — CANDIDATE/JOB MATCHING ENGINE
+
+Implement deterministic scoring.
+
+Use the scoring model in `PROJECT_SPEC.md`.
+
+The system should calculate:
+
+```text
+overallScore
+technicalScore
+experienceScore
+locationScore
+remoteScore
+sponsorshipScore
+salaryScore
+educationScore
+cvEvidenceScore
+```
+
+Also generate:
+
+```text
+strengths
+gaps
+explanation
+```
+
+CRITICAL:
+
+The LLM must NOT arbitrarily decide the final score.
+
+The LLM extracts and interprets.
+
+Application code calculates the score.
+
+---
+
+# PHASE 12 — SEMANTIC SEARCH
+
+Implement pgvector.
+
+Generate embeddings for:
+
+```text
+Candidate Profile
+Candidate Experience
+Candidate Skills
+Job Description
+Job Requirements
+```
+
+Support semantic similarity.
+
+Use semantic matching as one component of the overall matching system.
+
+Do not replace deterministic scoring entirely with vector similarity.
+
+---
+
+# PHASE 13 — JOB PRIORITY
+
+Create:
+
+```text
+APPLY_NOW
+HIGH_PRIORITY
+STRONG_MATCH
+CONSIDER
+LOW_MATCH
+DO_NOT_APPLY
+```
+
+based on:
+
+```text
+Match
+Authenticity
+Sponsorship
+Remote compatibility
+Salary
+Freshness
+User preferences
+Application complexity
+```
+
+---
+
+# PHASE 14 — COUNTRY-SPECIFIC CV ENGINE
+
+Implement country-aware CV generation.
+
+Initial countries:
+
+```text
+UAE
+UK
+USA
+Australia
+New Zealand
+Ireland
+Sweden
+Switzerland
+```
+
+Country rules must be data-driven.
+
+Do not scatter country-specific logic throughout the application.
+
+The CV engine should use:
+
+```text
+Master CV
++
+Job Description
++
+Country Rules
++
+Candidate Preferences
+```
+
+to create a tailored CV.
+
+---
+
+# PHASE 15 — ATS ENGINE
+
+Implement an actual ATS analysis service.
+
+Return:
+
+```text
+ATS Score
+Keyword Coverage
+Relevant Experience
+Formatting
+Readability
+Missing Keywords
+Suggestions
+```
+
+Only recommend truthful keywords.
+
+Do not add skills that do not exist in the candidate profile.
+
+---
+
+# PHASE 16 — COVER LETTER ENGINE
+
+Implement AI-generated cover letters.
+
+Use only:
+
+```text
+Candidate data
+Job data
+Verified company data
+Country context
+```
+
+Never invent company facts.
+
+Allow:
+
+```text
+Generate
+Regenerate
+Edit
+Save
+Export
+```
+
+---
+
+# PHASE 17 — DOCUMENT GENERATION
+
+Implement:
+
+```text
+PDF
+DOCX
+```
+
+for:
+
+```text
+Master CV
+Tailored CV
+Cover Letter
+```
+
+Documents must be:
+
+* ATS-friendly
+* professional
+* readable
+* country-appropriate
+
+---
+
+# PHASE 18 — APPLICATION MANAGEMENT
+
+Implement actual application records.
+
+Support statuses:
+
+```text
+DISCOVERED
+VERIFIED
+MATCHED
+SHORTLISTED
+CV_READY
+APPLICATION_READY
+APPLIED
+SCREENING
+ASSESSMENT
+INTERVIEW
+OFFER
+HIRED
+REJECTED
+WITHDRAWN
+EXPIRED
+BLOCKED
+```
+
+Every state change must create an application event.
+
+---
+
+# PHASE 19 — APPLICATION TIMELINE
+
+Implement timeline UI:
+
+```text
+Job discovered
+↓
+Verified
+↓
+Matched
+↓
+CV generated
+↓
+Application prepared
+↓
+User approved
+↓
+Application submitted
+↓
+Recruiter response
+↓
+Screening
+↓
+Interview
+↓
+Offer
+```
+
+---
+
+# PHASE 20 — JOB DISCOVERY ENGINE
+
+After the core vertical slice works, implement job discovery.
+
+Create a modular:
+
+```text
+JobSourceConnector
+```
+
+architecture.
+
+Support legitimate sources through:
+
+```text
+Official APIs
+Permitted feeds
+Permitted public pages
+Permitted company career pages
+User-provided URLs
+```
+
+Do NOT build prohibited scraping or bypass mechanisms.
+
+Do not attempt to bypass:
+
+```text
+CAPTCHA
+Authentication
+Anti-bot controls
+Rate limits
+Robots restrictions
+Access controls
+```
+
+---
+
+# PHASE 21 — SOURCE CONNECTOR SYSTEM
+
+Every connector must implement a consistent interface similar to:
+
+```typescript
+interface JobSourceConnector {
+  fetchJobs(): Promise<RawJob[]>;
+  fetchJobDetails(id: string): Promise<RawJob | null>;
+  normalizeJob(job: RawJob): Promise<NormalizedJob>;
+  checkForUpdates(): Promise<SourceUpdate[]>;
+  healthCheck(): Promise<SourceHealth>;
+}
+```
+
+Create source health monitoring.
+
+Statuses:
+
+```text
+HEALTHY
+DEGRADED
+FAILED
+DISABLED
+NOT_CONFIGURED
+```
+
+---
+
+# PHASE 22 — REAL-TIME JOB ENGINE
+
+This is a major feature.
+
+Do NOT scrape every website every second.
+
+Instead implement:
+
+```text
+Redis
+BullMQ
+Background Workers
+Source-specific polling
+Incremental synchronization
+Content hashing
+Duplicate detection
+Change detection
+WebSockets or SSE
+```
+
+When a qualifying job is actually discovered:
+
+```text
+Worker
+↓
+Database
+↓
+Event
+↓
+WebSocket/SSE
+↓
+Frontend
+```
+
+The frontend should update without page reload.
+
+---
+
+# PHASE 23 — LIVE DASHBOARD
+
+Implement real live status.
+
+Example:
+
+```text
+● LIVE JOB INTELLIGENCE
+
+Last event:
+3 seconds ago
+```
+
+Never fake timestamps.
+
+Never fake live counters.
+
+If there is no active connector:
+
+```text
+Connector not configured
+```
+
+must be shown.
+
+---
+
+# PHASE 24 — JOB DEDUPLICATION
+
+Implement duplicate detection using:
+
+```text
+External ID
+Canonical URL
+Application URL
+Company
+Title
+Location
+Description hash
+Semantic similarity
+Embeddings
+```
+
+When a job appears on multiple sources:
+
+```text
+Found on 4 sources
+```
+
+Show the source list.
+
+---
+
+# PHASE 25 — COMPANY RESOLUTION
+
+Build canonical company entities.
+
+Resolve:
+
+```text
+Company aliases
+Domains
+Career pages
+Recruiters
+Sources
+```
+
+Do not merge companies solely based on similar names without sufficient evidence.
+
+---
+
+# PHASE 26 — RECRUITMENT AGENCY INTELLIGENCE
+
+Create architecture for country-wise recruitment agencies.
+
+Support:
+
+```text
+Agency
+Country
+Website
+Specialization
+Industry
+Roles
+Verification
+Evidence
+Last checked
+```
+
+Do not falsely certify agencies as legitimate.
+
+---
+
+# PHASE 27 — JOB PLATFORM DIRECTORY
+
+Create configurable job source directory.
+
+Categories:
+
+```text
+GENERAL
+TECH
+REMOTE
+COUNTRY_SPECIFIC
+RECRUITMENT
+GOVERNMENT
+COMPANY_CAREER
+```
+
+Do not claim integration with a platform unless an actual connector exists.
+
+---
+
+# PHASE 28 — APPLICATION AUTOMATION
+
+Use Playwright only where appropriate and permitted.
+
+Initial behavior:
+
+```text
+HUMAN_APPROVAL_REQUIRED
+```
+
+The browser agent may:
+
+```text
+Open application page
+Inspect form
+Map fields
+Prepare answers
+Fill permitted fields
+Upload documents
+```
+
+Then STOP.
+
+Display:
+
+```text
+APPLICATION READY
+
+[Review]
+[Approve & Submit]
+```
+
+Do not automatically submit without configured user approval.
+
+---
+
+# PHASE 29 — AUTOMATION SAFETY
+
+Never:
+
+```text
+Bypass CAPTCHA
+Bypass login
+Evade anti-bot protection
+Circumvent rate limits
+Circumvent access controls
+Fabricate answers
+```
+
+If automation is blocked:
+
+```text
+Manual action required
+```
+
+---
+
+# PHASE 30 — APPLICATION ANSWER ENGINE
+
+For each application question:
+
+Show:
+
+```text
+Question
+Candidate Evidence
+AI Suggested Answer
+Confidence
+```
+
+User must be able to edit.
+
+If candidate evidence is unavailable:
+
+Do not invent an answer.
+
+---
+
+# PHASE 31 — EMAIL INTELLIGENCE
+
+Build email integration architecture.
+
+Where configured and authorized, detect:
+
+```text
+Application confirmation
+Recruiter response
+Screening
+Assessment
+Interview
+Rejection
+Offer
+```
+
+Convert relevant messages into application events.
+
+Never send email automatically without explicit permission.
+
+---
+
+# PHASE 32 — INTERVIEW MANAGEMENT
+
+Implement:
+
+```text
+Interview
+Assessment
+Offer
+```
+
+tracking.
+
+Interview fields:
+
+```text
+Type
+Date
+Time
+Timezone
+Meeting URL
+Interviewer
+Notes
+Status
+```
+
+---
+
+# PHASE 33 — AI INTERVIEW PREPARATION
+
+For selected jobs, provide:
+
+```text
+Likely questions
+Technical preparation
+Behavioral questions
+STAR preparation
+Candidate-specific talking points
+```
+
+Use actual candidate experience.
+
+Do not invent experience.
+
+---
+
+# PHASE 34 — AI AGENT CENTER
+
+Implement:
+
+```text
+Profile Agent
+Job Discovery Agent
+Job Parser Agent
+Verification Agent
+Sponsorship Agent
+Matching Agent
+CV Agent
+Cover Letter Agent
+Application Agent
+Email Agent
+Tracking Agent
+Analytics Agent
+Orchestrator
+```
+
+Each agent must have:
+
+```text
+ID
+Status
+Task
+Start Time
+End Time
+Result
+Error
+Retry Count
+```
+
+---
+
+# PHASE 35 — AI COMMAND CENTER
+
+Create a natural-language command bar.
+
+Example:
+
+```text
+Find remote senior React jobs in the UK with sponsorship.
+
+Show my jobs above 90% match.
+
+Why did this job receive 78%?
+
+Generate a UK CV for this job.
+
+Prepare my application.
+
+Show applications waiting for response.
+
+Which country has my best response rate?
+```
+
+Commands must operate on actual application/job/profile data.
+
+---
+
+# PHASE 36 — FRONTEND
+
+Build the complete frontend according to `PROJECT_SPEC.md`.
+
+Required pages:
+
+```text
+Dashboard
+Live Jobs
+AI Matches
+Saved Jobs
+Applications
+CV Studio
+Cover Letters
+Interviews
+Recruiters
+AI Agents
+Analytics
+Country Intelligence
+Settings
+```
+
+Use:
+
+```text
+Responsive design
+Light mode
+Dark mode
+Mobile navigation
+Accessible components
+Loading states
+Error states
+Empty states
+Skeletons
+Toast notifications
+Animations
+```
+
+---
+
+# PHASE 37 — PREMIUM UI/UX
+
+The UI should feel like a serious premium AI SaaS product.
+
+Use:
+
+```text
+Clean typography
+Excellent spacing
+Refined cards
+Subtle shadows
+Glass effects where appropriate
+Professional gradients
+Micro-interactions
+Smooth transitions
+Responsive layout
+```
+
+Avoid excessive:
+
+```text
+3D
+Neon
+Gradients
+Animations
+Decorative UI
+```
+
+The product must remain highly usable.
+
+---
+
+# PHASE 38 — DASHBOARD
+
+Create a powerful dashboard containing:
+
+```text
+New Jobs
+Verified Jobs
+High Match Jobs
+Sponsored Jobs
+Applications
+Interviews
+Offers
+Career Score
+Live Job Intelligence
+Recent Matches
+Application Pipeline
+Upcoming Interviews
+AI Agent Activity
+```
+
+All numbers must come from actual data.
+
+---
+
+# PHASE 39 — LIVE JOB FEED
+
+Each job card should show:
+
+```text
+Title
+Company
+Country
+Location
+Remote
+Salary
+Match
+Authenticity
+Sponsorship
+Freshness
+Source
+```
+
+Actions:
+
+```text
+View
+Save
+Analyze
+Generate CV
+Prepare Application
+```
+
+---
+
+# PHASE 40 — JOB DETAIL
+
+Implement detailed job page.
+
+Sections:
+
+```text
+Overview
+Requirements
+Responsibilities
+Candidate Match
+Why You Match
+Potential Gaps
+Authenticity Evidence
+Sponsorship Evidence
+Remote Eligibility
+Company Intelligence
+Application Strategy
+Sources
+```
+
+---
+
+# PHASE 41 — APPLICATION CENTER
+
+Support:
+
+```text
+Kanban
+Table
+Timeline
+```
+
+Show:
+
+```text
+Company
+Role
+Country
+Match
+Sponsorship
+CV
+Application Date
+Current Stage
+Next Action
+```
+
+---
+
+# PHASE 42 — ANALYTICS
+
+Implement real analytics:
+
+```text
+Applications by country
+Applications by role
+Response rate
+Interview rate
+Offer rate
+CV performance
+Source performance
+Sponsorship performance
+Country performance
+Company performance
+```
+
+Use actual database data.
+
+---
+
+# PHASE 43 — MOBILE
+
+The entire platform must be responsive.
+
+Mobile bottom navigation:
+
+```text
+Home
+Jobs
+Applications
+CV
+AI
+```
+
+Tables should become cards.
+
+Sidebar becomes drawer.
+
+AI command bar becomes a floating action button where appropriate.
+
+---
+
+# PHASE 44 — SECURITY
+
+Implement robust security.
+
+Include:
+
+```text
+Authentication
+Authorization
+Input validation
+Rate limiting
+Secure cookies
+File validation
+MIME validation
+File size limits
+SQL injection protection
+XSS protection
+CSRF protection where applicable
+Secure environment variables
+Audit logs
+```
+
+Never expose secrets to the frontend.
+
+---
+
+# PHASE 45 — PRIVACY
+
+The system handles highly sensitive career data.
+
+Implement:
+
+```text
+Export Data
+Delete CV
+Delete documents
+Delete application history
+Delete account
+Permission management
+```
+
+Use local AI by default where practical.
+
+---
+
+# PHASE 46 — TESTING
+
+Create unit tests, integration tests, and appropriate end-to-end tests.
+
+At minimum test:
+
+```text
+CV parsing
+Candidate profile extraction
+Job parsing
+Requirement extraction
+Authenticity
+Sponsorship
+Remote classification
+Matching
+Deduplication
+CV generation
+Application state
+Queue processing
+Realtime events
+API validation
+Authentication
+Authorization
+File security
+```
+
+Create test fixtures for:
+
+```text
+Valid job
+Duplicate job
+Expired job
+Suspicious job
+Sponsored job
+Non-sponsored job
+Remote job
+Hybrid job
+Invalid URL
+Malformed CV
+Malformed AI response
+```
+
+---
+
+# PHASE 47 — QUALITY CONTROL
+
+After each significant implementation phase run:
+
+```text
+TypeScript typecheck
+Lint
+Unit tests
+Integration tests
+Build
+```
+
+Fix errors.
+
+Do not knowingly continue with broken code.
+
+---
+
+# PHASE 48 — NO PLACEHOLDER FUNCTIONALITY
+
+Do not leave code such as:
+
+```typescript
+// TODO implement
+return [];
+```
+
+for core functionality.
+
+Do not create fake service implementations just to make the UI work.
+
+If an external dependency is unavailable, create a proper adapter interface and a clearly labeled unavailable state.
+
+---
+
+# PHASE 49 — SEED DATA
+
+If development data is necessary, create realistic seed data.
+
+Clearly label it:
+
+```text
+DEMO DATA
+```
+
+Never present seed data as live external job data.
+
+---
+
+# PHASE 50 — DOCUMENTATION
+
+Maintain:
+
+```text
+README.md
+ARCHITECTURE.md
+IMPLEMENTATION_PLAN.md
+API.md
+DATABASE.md
+AI.md
+AUTOMATION.md
+JOB_SOURCES.md
+```
+
+Update documentation as implementation evolves.
+
+---
+
+# PHASE 51 — ENVIRONMENT SETUP
+
+Create:
+
+```text
+.env.example
+```
+
+Document all required variables.
+
+Prefer local development services:
+
+```text
+PostgreSQL
+Redis
+Ollama
+```
+
+Do not require paid API keys for the core MVP.
+
+---
+
+# PHASE 52 — FINAL VALIDATION
+
+When implementation is substantially complete, perform a full audit against:
+
+```text
+PROJECT_SPEC.md
+CLAUDE.md
+```
+
+Check every major requirement.
+
+Create:
+
+```text
+PROJECT_COMPLETION_REPORT.md
+```
+
+with:
+
+```text
+Implemented Features
+Partially Implemented Features
+Not Yet Implemented Features
+Known Limitations
+External Integrations Required
+Security Notes
+Testing Results
+Build Results
+Deployment Instructions
+Future Improvements
+```
+
+Do not claim something is complete if it is not.
+
+---
+
+# CRITICAL PRODUCT RULES
+
+Always follow these rules:
+
+## 1. NO FABRICATION
+
+Never fabricate:
+
+```text
+Candidate skills
+Candidate experience
+Company information
+Job listings
+Salary
+Sponsorship
+Authenticity
+Recruiter information
+Interview events
+Application outcomes
+```
+
+## 2. NO FAKE REAL-TIME
+
+If the backend did not actually receive an event, do not show it as live.
+
+## 3. NO FAKE AI
+
+AI outputs must be generated and validated.
+
+## 4. NO BLIND AI SCORING
+
+Critical scores must be calculated deterministically.
+
+## 5. USER CONTROL
+
+The user owns their application decisions.
+
+## 6. NO PROTECTION BYPASS
+
+Never bypass CAPTCHA, authentication, anti-bot mechanisms, rate limits, or access controls.
+
+## 7. PRIVACY FIRST
+
+Candidate CVs and application data must remain private.
+
+## 8. MODULARITY
+
+Job sources and AI providers must be replaceable.
+
+## 9. ZERO-COST FIRST
+
+Use local/open-source infrastructure for the initial version.
+
+## 10. PRODUCTION QUALITY
+
+Do not settle for a demo-quality implementation.
+
+---
+
+# IMPORTANT DECISION RULE
+
+When there are multiple ways to implement something, prefer:
+
+1. Correctness
+2. Security
+3. Maintainability
+4. Scalability
+5. Performance
+6. Free/open-source solution
+7. Developer experience
+
+in that order.
+
+---
+
+# DO NOT ASK ME TO IMPLEMENT THINGS MANUALLY
+
+You are working inside my VS Code repository.
+
+When you need a file:
+
+Create it.
+
+When you need a directory:
+
+Create it.
+
+When you need a package:
+
+Install it if appropriate.
+
+When you need a migration:
+
+Create it.
+
+When you need a component:
+
+Create it.
+
+When you need a service:
+
+Create it.
+
+When you need a test:
+
+Create it.
+
+When you need documentation:
+
+Create/update it.
+
+Do not merely tell me what commands or code I should write.
+
+---
+
+# DO NOT DESTROY EXISTING WORK
+
+Before modifying existing files:
+
+Inspect them.
+
+Understand them.
+
+Preserve useful implementation.
+
+Refactor where necessary.
+
+Do not blindly overwrite files.
+
+---
+
+# DEVELOPMENT LOOP
+
+For every feature:
+
+```text
+READ
+↓
+PLAN
+↓
+IMPLEMENT
+↓
+TYPECHECK
+↓
+LINT
+↓
+TEST
+↓
+BUILD
+↓
+FIX
+↓
+VERIFY
+↓
+DOCUMENT
+```
+
+Repeat this continuously.
+
+---
+
+# FINAL COMMAND
+
+Now begin.
+
+## Step 1
+
+Read:
+
+```text
+PROJECT_SPEC.md
+CLAUDE.md
+```
+
+completely.
+
+## Step 2
+
+Inspect the entire repository.
+
+## Step 3
+
+Determine the existing technology stack.
+
+## Step 4
+
+Create/update:
+
+```text
+ARCHITECTURE.md
+IMPLEMENTATION_PLAN.md
+```
+
+## Step 5
+
+Start implementing the project.
+
+Do NOT stop after creating the architecture.
+
+Do NOT merely give me instructions.
+
+Actually build the application in the repository.
+
+Start with the foundation and then continue through the implementation phases.
+
+After completing each major phase:
+
+* verify it
+* test it
+* fix issues
+* update documentation
+* continue to the next phase
+
+Do not wait for me after every phase unless you encounter a genuine architectural ambiguity, missing credential, destructive decision, or requirement conflict.
+
+For ordinary implementation decisions, make the best engineering decision yourself.
+
+The final objective is a working **CareerPilot AI** platform that can genuinely:
+
+```text
+Understand Candidate
+↓
+Discover Jobs
+↓
+Normalize Jobs
+↓
+Detect Duplicates
+↓
+Verify Employers
+↓
+Analyze Sponsorship
+↓
+Analyze Remote Eligibility
+↓
+Match Candidate
+↓
+Rank Opportunities
+↓
+Customize Country-Specific CV
+↓
+Generate Cover Letter
+↓
+Prepare Application
+↓
+Request User Approval
+↓
+Submit Where Permitted
+↓
+Track Hiring Process
+↓
+Analyze Outcomes
+```
+
+Build it as a real software product, not a conceptual demonstration.

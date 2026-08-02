@@ -1,0 +1,10 @@
+   ▲ Next.js 15.1.7
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.43.119:3000
+   - Environments: .env
+
+ ✓ Starting...
+ ✓ Ready in 4.5s
+ ○ Compiling /api/health ...
+ ✓ Compiled /api/health in 2.8s (330 modules)
+ GET /api/health 500 in 3378ms
