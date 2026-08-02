@@ -1,78 +1,22 @@
+import Link from "next/link";
+import { ArrowRight, CircleCheck, FileText, SearchCheck, Sparkles } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
 import { SystemStatus } from "@/components/system-status";
-import { ArrowRight, FileText, SearchCheck, Sparkles } from "lucide-react";
+import { getCurrentUser } from "@/lib/auth";
+import { db } from "@/lib/db";
 
-const firstSteps = [
-  {
-    title: "Create your verified profile",
-    description:
-      "Upload your master CV once, then review every extracted field before it is used.",
-    icon: FileText,
-  },
-  {
-    title: "Analyze a real opportunity",
-    description:
-      "Paste a permitted job URL or description for evidence-backed analysis.",
-    icon: SearchCheck,
-  },
-  {
-    title: "Prepare with confidence",
-    description:
-      "Generate truthful, reviewable documents and keep the application timeline in one place.",
-    icon: Sparkles,
-  },
-];
+const firstSteps = [{ title: "Create your verified profile", description: "Upload your master CV once, then review every extracted field before it is used.", icon: FileText, href: "/profile" }, { title: "Analyze a real opportunity", description: "Paste a permitted job URL or description for evidence-backed analysis.", icon: SearchCheck, href: "/jobs" }, { title: "Prepare with confidence", description: "Generate truthful, reviewable documents and keep the application timeline in one place.", icon: Sparkles, href: "/applications" }];
 
-export default function Home() {
-  return (
-    <AppShell>
-      <div className="mx-auto max-w-6xl space-y-8">
-        <section className="relative overflow-hidden rounded-3xl bg-slate-950 px-6 py-10 text-white shadow-panel sm:px-10 sm:py-14">
-          <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl" />
-          <div className="relative max-w-2xl">
-            <p className="mb-4 inline-flex rounded-full border border-teal-300/25 bg-teal-300/10 px-3 py-1 text-xs font-semibold tracking-wide text-teal-100">
-              YOUR CAREER COMMAND CENTER
-            </p>
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">
-              Make each international application a deliberate move.
-            </h1>
-            <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">
-              AbroadJobRoute turns your verified experience and real job information
-              into clear, evidence-based next steps. Nothing is submitted or
-              claimed without your review.
-            </p>
-            <a
-              href="#getting-started"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-teal-300 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:ring-offset-2 focus:ring-offset-slate-950"
-            >
-              Set up your career workspace <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
-        </section>
-
-        <SystemStatus />
-
-        <section id="getting-started" aria-labelledby="getting-started-title">
-          <div className="mb-4">
-            <p className="text-sm font-medium text-teal-700">GETTING STARTED</p>
-            <h2 id="getting-started-title" className="mt-1 text-2xl font-semibold text-slate-900">
-              Build a trusted foundation first
-            </h2>
-          </div>
-          <div className="grid gap-4 md:grid-cols-3">
-            {firstSteps.map(({ title, description, icon: Icon }, index) => (
-              <article key={title} className="rounded-2xl border bg-white p-5 shadow-sm">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm font-semibold text-slate-400">0{index + 1}</span>
-                  <Icon className="h-5 w-5 text-teal-700" aria-hidden="true" />
-                </div>
-                <h3 className="mt-7 text-lg font-semibold text-slate-900">{title}</h3>
-                <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      </div>
-    </AppShell>
-  );
+export default async function Home() {
+  const user = await getCurrentUser();
+  if (!user) return <PublicHome />;
+  const [applications, matches, profile] = await Promise.all([db.application.findMany({ where: { userId: user.id }, select: { status: true } }), db.jobMatch.findMany({ where: { userId: user.id }, orderBy: { overallScore: "desc" }, take: 5, include: { job: true } }), db.candidateProfile.findUnique({ where: { userId: user.id }, include: { skills: true, experience: true, education: true } })]);
+  const applied = applications.filter((application) => ["APPLIED", "SCREENING", "ASSESSMENT", "INTERVIEW", "OFFER", "HIRED"].includes(application.status)).length;
+  const profileScore = Math.min(100, (profile ? 25 : 0) + (profile?.skills.length ? 25 : 0) + (profile?.experience.length ? 25 : 0) + (profile?.education.length ? 25 : 0));
+  const statusCounts = ["DISCOVERED", "APPLIED", "INTERVIEW", "OFFER", "HIRED"].map((status) => ({ status, count: applications.filter((application) => application.status === status).length }));
+  return <AppShell><div className="mx-auto max-w-6xl space-y-8"><section className="rounded-3xl bg-slate-950 px-6 py-10 text-white shadow-panel sm:px-10"><p className="text-sm font-semibold text-teal-200">YOUR CAREER COMMAND CENTER</p><h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Welcome back, {user.name ?? user.email}</h1><p className="mt-3 max-w-2xl text-slate-300">Your dashboard is backed by your saved profile, applications, and verified job intelligence.</p></section><SystemStatus /><section className="grid gap-4 sm:grid-cols-3"><Metric title="Applications" value={String(applied)} detail="active lifecycle records" /><Metric title="Recommended jobs" value={String(matches.length)} detail="saved match results" /><Metric title="Profile assessment" value={`${profileScore}/100`} detail="evidence completeness" /></section><section className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]"><div className="rounded-2xl border bg-white p-6 shadow-sm"><div className="flex items-center justify-between"><div><p className="text-sm font-semibold text-teal-700">APPLICATION ACTIVITY</p><h2 className="mt-1 text-xl font-semibold text-slate-950">Your pipeline</h2></div><Link href="/applications" className="text-sm font-semibold text-teal-700">View applications</Link></div><div className="mt-6 space-y-4">{statusCounts.map(({ status, count }) => <div key={status}><div className="mb-1 flex justify-between text-xs font-medium text-slate-600"><span>{status.replace("_", " ")}</span><span>{count}</span></div><div className="h-2 rounded-full bg-slate-100"><div className="h-2 rounded-full bg-teal-600" style={{ width: `${Math.min(100, count * 20)}%` }} /></div></div>)}</div>{applications.length === 0 && <p className="mt-5 text-sm text-slate-500">No applications saved yet. Start with a real permitted job.</p>}</div><div className="rounded-2xl border bg-white p-6 shadow-sm"><p className="text-sm font-semibold text-teal-700">PROFILE ASSESSMENT</p><h2 className="mt-1 text-xl font-semibold text-slate-950">Evidence completeness</h2><div className="mt-6 flex items-center gap-5"><div className="grid h-24 w-24 place-items-center rounded-full border-8 border-teal-100 text-2xl font-bold text-teal-700">{profileScore}</div><p className="text-sm leading-6 text-slate-600">{profileScore === 100 ? "Your core profile sections are populated." : "Upload and review your master CV to improve this assessment."}</p></div><Link href="/profile" className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-teal-700">Review profile <ArrowRight className="h-4 w-4" /></Link></div></section><section className="rounded-2xl border bg-white p-6 shadow-sm"><div className="flex items-center justify-between"><div><p className="text-sm font-semibold text-teal-700">RECOMMENDED OPPORTUNITIES</p><h2 className="mt-1 text-xl font-semibold text-slate-950">Jobs ranked for your profile</h2></div><Link href="/jobs" className="text-sm font-semibold text-teal-700">Discover jobs</Link></div>{matches.length ? <div className="mt-5 grid gap-3 md:grid-cols-2">{matches.map((match) => <article key={match.id} className="rounded-xl border p-4"><div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-slate-900">{match.job.title}</h3><p className="mt-1 text-sm text-slate-600">{match.job.companyName} · {match.job.location ?? "Location unknown"}</p></div><span className="rounded-full bg-teal-50 px-2.5 py-1 text-sm font-semibold text-teal-800">{match.overallScore}%</span></div></article>)}</div> : <div className="mt-5 rounded-xl bg-slate-50 p-5 text-sm text-slate-600"><CircleCheck className="mb-2 h-5 w-5 text-teal-700" />No recommendations have been calculated yet. Upload a profile and analyze permitted job sources first.</div>}</section></div></AppShell>;
 }
+
+function Metric({ title, value, detail }: { title: string; value: string; detail: string }) { return <article className="rounded-2xl border bg-white p-5 shadow-sm"><p className="text-sm text-slate-500">{title}</p><p className="mt-2 text-3xl font-semibold text-slate-950">{value}</p><p className="mt-1 text-xs text-slate-500">{detail}</p></article>; }
+
+function PublicHome() { return <AppShell><div className="mx-auto max-w-6xl space-y-8"><section className="relative overflow-hidden rounded-3xl bg-slate-950 px-6 py-10 text-white shadow-panel sm:px-10 sm:py-14"><div className="absolute -right-16 -top-20 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl" /><div className="relative max-w-2xl"><p className="mb-4 inline-flex rounded-full border border-teal-300/25 bg-teal-300/10 px-3 py-1 text-xs font-semibold tracking-wide text-teal-100">YOUR CAREER COMMAND CENTER</p><h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Make each international application a deliberate move.</h1><p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg">AbroadJobRoute turns your verified experience and real job information into clear, evidence-based next steps.</p><Link href="/login" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-teal-300 px-4 py-2.5 text-sm font-semibold text-slate-950">Create your workspace <ArrowRight className="h-4 w-4" /></Link></div></section><SystemStatus /><section id="getting-started" className="grid gap-4 md:grid-cols-3">{firstSteps.map(({ title, description, icon: Icon, href }, index) => <Link key={title} href={href} className="rounded-2xl border bg-white p-5 shadow-sm transition hover:border-teal-200"><div className="flex items-center justify-between"><span className="text-sm font-semibold text-slate-400">0{index + 1}</span><Icon className="h-5 w-5 text-teal-700" /></div><h2 className="mt-7 text-lg font-semibold text-slate-900">{title}</h2><p className="mt-2 text-sm leading-6 text-slate-600">{description}</p></Link>)}</section></div></AppShell>; }

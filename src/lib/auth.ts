@@ -35,8 +35,13 @@ export async function createSession(userId: string) {
 export async function getCurrentUser() {
   const token = (await cookies()).get(COOKIE_NAME)?.value;
   if (!token) return null;
-  const session = await db.session.findFirst({ where: { tokenHash: hashToken(token), expiresAt: { gt: new Date() }, user: { deletedAt: null } }, include: { user: true } });
-  return session?.user ?? null;
+  try {
+    const session = await db.session.findFirst({ where: { tokenHash: hashToken(token), expiresAt: { gt: new Date() }, user: { deletedAt: null } }, include: { user: true } });
+    return session?.user ?? null;
+  } catch {
+    // A database outage must not expose a Prisma stack trace to the browser.
+    return null;
+  }
 }
 
 export async function destroySession() {

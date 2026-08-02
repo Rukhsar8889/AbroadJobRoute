@@ -18,6 +18,10 @@ export const metadata: Metadata = {
     template: "%s | AbroadJobRoute",
   },
   description: "Evidence-based international career intelligence.",
+  icons: {
+    icon: "/assets/branding/Transparent%20logo.png",
+    shortcut: "/assets/branding/Transparent%20logo.png",
+  },
 };
 
 export default function RootLayout({

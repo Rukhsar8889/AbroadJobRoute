@@ -2,6 +2,7 @@
 
 import { BarChart3, Bot, BriefcaseBusiness, FileText, Globe2, Menu, Settings, Sparkles, UserRound, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { useState, type ReactNode } from "react";
 
 const navigation = [
@@ -60,9 +61,8 @@ export function AppShell({ children }: { children: ReactNode }) {
 
 function Brand() {
   return (
-    <Link href="/" className="inline-flex items-center gap-2 font-semibold text-slate-950">
-      <span className="grid h-8 w-8 place-items-center rounded-lg bg-teal-600 text-sm text-white">CP</span>
-      AbroadJobRoute
+    <Link href="/" aria-label="AbroadJobRoute home" className="inline-flex items-center rounded-xl focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">
+      <Image src="/assets/branding/Transparent%20logo.png" alt="AbroadJobRoute" width={190} height={100} priority className="h-auto w-[170px] object-contain object-left" />
     </Link>
   );
 }
