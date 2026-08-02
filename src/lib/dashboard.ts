@@ -20,7 +20,7 @@ export type DashboardMatch = {
   location: string;
   score: number;
   focus: "matched" | "review" | "urgent";
-  details: Array<{ label: string; value: string }>;
+  details: ReadonlyArray<{ label: string; value: string }>;
 };
 
 export async function getDashboardSummary(userId: string): Promise<DashboardSummary> {
@@ -60,18 +60,20 @@ export async function getDashboardSummary(userId: string): Promise<DashboardSumm
     profile?.countryCode,
     profile?.city,
     profile?.phone,
-    profile?.skills.length,
-    profile?.experience.length,
-    profile?.education.length,
-  ].filter(Boolean);
+    profile?.skills.length ?? 0,
+    profile?.experience.length ?? 0,
+    profile?.education.length ?? 0,
+  ].filter((value) => Boolean(value));
 
   const profileCompletion = Math.min(100, Math.round((completedProfileFields.length / 9) * 100));
 
   const countryNames = profile?.preferences?.targetCountries ?? [];
   const targetRoles = profile?.preferences?.targetRoles ?? [];
 
+  const user = await db.user.findUnique({ where: { id: userId }, select: { name: true } });
+
   return {
-    name: profile?.user?.name ?? null,
+    name: user?.name ?? null,
     profileCompletion,
     totalApplications: applications.length,
     totalSavedJobs: savedJobs,
@@ -81,4 +83,35 @@ export async function getDashboardSummary(userId: string): Promise<DashboardSumm
     countries: countryNames,
     targetRoles,
   };
+}
+
+export async function getDashboardMatches(userId: string): Promise<DashboardMatch[]> {
+  const matches = await db.jobMatch.findMany({
+    where: { userId },
+    include: {
+      job: {
+        select: {
+          title: true,
+          companyName: true,
+          location: true,
+          remoteType: true,
+        },
+      },
+    },
+    orderBy: { overallScore: "desc" },
+    take: 5,
+  });
+
+  return matches.map((entry) => ({
+    title: entry.job.title,
+    company: entry.job.companyName,
+    location: entry.job.location ?? entry.job.remoteType,
+    score: entry.overallScore,
+    focus: entry.overallScore >= 90 ? "matched" : entry.overallScore >= 80 ? "review" : "urgent",
+    details: [
+      { label: "Role fit", value: `${entry.technicalScore}%` },
+      { label: "Experience", value: `${entry.experienceScore}%` },
+      { label: "Location", value: `${entry.locationScore}%` },
+    ],
+  }));
 }
