@@ -7,7 +7,7 @@ export function AuthForm() {
   const [mode, setMode] = useState<"register" | "login">("register");
   const [error, setError] = useState<string | null>(parameters.get("error") === "google_not_configured" ? "Google sign-in has not been configured by this workspace yet." : null);
   const [loading, setLoading] = useState(false);
-  async function submit(formData: FormData) {
+  async function submit(formData: FormData) { 
     setLoading(true); setError(null);
     const payload = Object.fromEntries(formData);
     const response = await fetch(`/api/auth/${mode === "register" ? "register" : "login"}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
