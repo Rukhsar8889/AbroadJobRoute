@@ -1,11 +1,12 @@
 "use client";
 
-import { BarChart3, Bot, BriefcaseBusiness, FileText, Globe2, Menu, Settings, Sparkles, UserRound, X } from "lucide-react";
+import { BarChart3, Bot, BriefcaseBusiness, FileText, Globe2, LayoutDashboard, Menu, Settings, Sparkles, UserRound, X } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
 const navigation = [
   { label: "Overview", href: "/", icon: Sparkles },
+  { label: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { label: "Profile", href: "/profile", icon: UserRound },
   { label: "CV Studio", href: "/cv-studio", icon: FileText },
   { label: "Jobs", href: "/jobs", icon: BriefcaseBusiness },

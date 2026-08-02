@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     const email = identity.email.toLowerCase();
     const user = await db.user.upsert({ where: { email }, update: { name: identity.name ?? undefined, imageUrl: identity.picture ?? undefined, emailVerifiedAt: new Date() }, create: { email, name: identity.name, imageUrl: identity.picture, emailVerifiedAt: new Date(), passwordHash: randomBytes(48).toString("hex"), profile: { create: { preferences: { create: {} } } } } });
     await createSession(user.id);
-    return Response.redirect(new URL("/profile", request.url));
+    return Response.redirect(new URL("/dashboard", request.url));
   } catch {
     return Response.redirect(new URL("/login?error=google_failed", request.url));
   }
