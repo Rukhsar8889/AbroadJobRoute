@@ -9,8 +9,6 @@ const serverEnvironmentSchema = z.object({
   OLLAMA_MODEL: z.string().min(1).optional(),
   SESSION_SECRET: z.string().min(32).optional(),
   DOCUMENT_STORAGE_PATH: z.string().min(1).optional(),
-  GOOGLE_CLIENT_ID: z.string().min(1).optional(),
-  GOOGLE_CLIENT_SECRET: z.string().min(1).optional(),
 });
 
 export type ServerEnvironment = z.infer<typeof serverEnvironmentSchema>;
@@ -23,8 +21,6 @@ export function getServerEnvironment(): ServerEnvironment {
     OLLAMA_MODEL: process.env.OLLAMA_MODEL,
     SESSION_SECRET: process.env.SESSION_SECRET,
     DOCUMENT_STORAGE_PATH: process.env.DOCUMENT_STORAGE_PATH,
-    GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID,
-    GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET,
   });
 }
 

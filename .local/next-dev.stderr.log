@@ -1,56 +1,102 @@
-npm notice run careerpilot-ai@0.1.0 dev
+npm notice run abroad-job-route@0.1.0 dev
 npm notice run next dev
- ⨯ Error [ZodError]: [
-  {
-    "code": "too_small",
-    "minimum": 32,
-    "type": "string",
-    "inclusive": true,
-    "exact": false,
-    "message": "String must contain at least 32 character(s)",
-    "path": [
-      "SESSION_SECRET"
-    ]
-  }
-]
-    at parse (src\lib\env.ts:17:33)
-    at getServerEnvironment (src\lib\env.ts:28:22)
-    at getConfiguredServices (src\app\api\health\route.ts:7:40)
-  15 |
-  16 | export function getServerEnvironment(): ServerEnvironment {
-> 17 |   return serverEnvironmentSchema.parse({
-     |                                 ^
-  18 |     DATABASE_URL: process.env.DATABASE_URL,
-  19 |     REDIS_URL: process.env.REDIS_URL,
-  20 |     OLLAMA_BASE_URL: process.env.OLLAMA_BASE_URL, {
-  issues: [Array],
-  addIssue: [Function (anonymous)],
-  addIssues: [Function (anonymous)]
-}
- ⨯ Error [ZodError]: [
-  {
-    "code": "too_small",
-    "minimum": 32,
-    "type": "string",
-    "inclusive": true,
-    "exact": false,
-    "message": "String must contain at least 32 character(s)",
-    "path": [
-      "SESSION_SECRET"
-    ]
-  }
-]
-    at parse (src\lib\env.ts:17:33)
-    at getServerEnvironment (src\lib\env.ts:28:22)
-    at getConfiguredServices (src\app\api\health\route.ts:7:40)
-  15 |
-  16 | export function getServerEnvironment(): ServerEnvironment {
-> 17 |   return serverEnvironmentSchema.parse({
-     |                                 ^
-  18 |     DATABASE_URL: process.env.DATABASE_URL,
-  19 |     REDIS_URL: process.env.REDIS_URL,
-  20 |     OLLAMA_BASE_URL: process.env.OLLAMA_BASE_URL, {
-  issues: [Array],
-  addIssue: [Function (anonymous)],
-  addIssues: [Function (anonymous)]
-}
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 1/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 2/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+The user aborted a request.
+
+Retrying 3/3...
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.

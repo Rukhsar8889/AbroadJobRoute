@@ -1,4 +1,4 @@
-import { createSession, hashPassword } from "@/lib/auth";
+import { hashPassword } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { z } from "zod";
 
@@ -10,6 +10,5 @@ export async function POST(request: Request) {
   const existing = await db.user.findUnique({ where: { email: result.data.email } });
   if (existing) return Response.json({ error: "An account already exists for this email." }, { status: 409 });
   const user = await db.user.create({ data: { name: result.data.name, email: result.data.email, passwordHash: await hashPassword(result.data.password), profile: { create: { preferences: { create: {} } } } } });
-  await createSession(user.id);
   return Response.json({ id: user.id, email: user.email }, { status: 201 });
 }

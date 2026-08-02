@@ -72,6 +72,38 @@ npm run dev
 Open http://localhost:3000. The health endpoint is available at
 http://localhost:3000/api/health.
 
+## Deploy to Vercel
+
+AbroadJobRoute is a standard Node.js Next.js application and can run on Vercel;
+it is not tied to localhost. Push this repository to GitHub, import it into
+Vercel, and set the **Build Command** to:
+
+```text
+npm run vercel-build
+```
+
+Set these environment variables in Vercel for each relevant environment
+(Production, Preview, and Development):
+
+| Variable | Required | Notes |
+| --- | --- | --- |
+| `DATABASE_URL` | Yes | Aiven PostgreSQL URI with `sslmode=require`. Use a separate database for Preview if migrations may differ. |
+| `SESSION_SECRET` | Yes | Random value of at least 32 characters; never expose it to the browser. |
+| `NEXT_PUBLIC_APP_URL` | Yes | `https://your-domain.vercel.app` in Production. |
+| `REDIS_URL` | Later | Required when queues/realtime are enabled. Use a network-accessible Redis provider. |
+| `OLLAMA_BASE_URL` | Later | A local Docker Ollama endpoint is not reachable from Vercel. Use a separately hosted private AI service or leave AI tasks disabled. |
+| `CRON_SECRET` | Later | Required before enabling the scheduled permitted-source sync endpoint. |
+
+Use a separate Preview database or disable migration execution on Preview
+deployments. `prisma migrate deploy` is the production-safe command for applying
+already committed migrations; it does not reset the database. See [Prisma's Vercel
+deployment guide](https://docs.prisma.io/docs/orm/prisma-client/deployment/serverless/deploy-to-vercel).
+
+Vercel Cron will be added only alongside the real permitted-source ingestion
+endpoint. Vercel triggers cron endpoints through production HTTP requests and
+supports protecting them with `CRON_SECRET`; it is not a substitute for a
+long-running queue worker. [Vercel Cron documentation](https://vercel.com/docs/cron-jobs)
+
 ## Quality checks
 
 ```powershell
