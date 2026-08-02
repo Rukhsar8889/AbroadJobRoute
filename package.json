@@ -11,14 +11,14 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
-    "@prisma/client": "^6.3.1",
+    "@prisma/client": "6.19.3",
     "bullmq": "^5.41.0",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "framer-motion": "^12.4.2",
     "ioredis": "^5.5.0",
     "lucide-react": "^0.475.0",
-    "next": "^15.5.22",
+    "next": "15.5.22",
     "react": "19.0.0",
     "react-dom": "19.0.0",
     "tailwind-merge": "^3.0.1",
@@ -29,13 +29,21 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^15.5.22",
+    "eslint-config-next": "15.5.22",
     "postcss": "^8",
-    "prisma": "^6.3.1",
+    "prisma": "6.19.3",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   },
   "overrides": {
     "cron-parser": "^5.7.0"
+  },
+  "allowScripts": {
+    "@prisma/client@6.19.3": true,
+    "msgpackr-extract@3.0.4": true,
+    "sharp@0.34.5": true,
+    "unrs-resolver@1.12.2": true,
+    "prisma@6.19.3": true,
+    "@prisma/engines@6.19.3": true
   }
 }
