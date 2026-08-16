@@ -21,7 +21,9 @@ export async function verifyPassword(password: string, stored: string) {
   const [salt, expected] = stored.split(":");
   if (!salt || !expected) return false;
   const actual = (await scrypt(password, salt, 64)) as Buffer;
-  return timingSafeEqual(actual, Buffer.from(expected, "hex"));
+  const stored64 = Buffer.from(expected, "hex");
+  if (stored64.length !== actual.length) return false;
+  return timingSafeEqual(actual, stored64);
 }
 
 export async function createSession(userId: string) {

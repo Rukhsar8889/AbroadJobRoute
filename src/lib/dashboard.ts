@@ -2,6 +2,27 @@ import "server-only";
 
 import { db } from "@/lib/db";
 
+export type ProfileQuickValues = {
+  name: string;
+  professionalTitle: string;
+  summary: string;
+  location: string;
+  countryCode: string;
+  city: string;
+  phone: string;
+};
+
+export type PreferenceValues = {
+  targetCountries: string;
+  targetRoles: string;
+  remotePreference: string;
+  sponsorshipRequired: boolean;
+  relocationPreference: boolean;
+  minimumSalary: string;
+  salaryCurrency: string;
+  maximumApplicationsPerDay: string;
+};
+
 export type DashboardSummary = {
   name: string | null;
   profileCompletion: number;
@@ -12,6 +33,12 @@ export type DashboardSummary = {
   applicationStatusCounts: Record<string, number>;
   countries: string[];
   targetRoles: string[];
+  checklist: ReadonlyArray<{ label: string; complete: boolean }>;
+  profileValues: ProfileQuickValues;
+  preferenceValues: PreferenceValues;
+  skills: ReadonlyArray<{ id: string; name: string; level: string | null; years: number | null }>;
+  totalExperience: number;
+  totalEducation: number;
 };
 
 export type DashboardMatch = {
@@ -29,7 +56,7 @@ export async function getDashboardSummary(userId: string): Promise<DashboardSumm
       where: { userId },
       include: {
         preferences: true,
-        skills: { select: { name: true } },
+        skills: { select: { id: true, name: true, level: true, years: true }, orderBy: { name: "asc" } },
         experience: { select: { role: true } },
         education: { select: { degree: true } },
       },
@@ -53,28 +80,53 @@ export async function getDashboardSummary(userId: string): Promise<DashboardSumm
     return accumulator;
   }, {});
 
-  const completedProfileFields = [
-    profile?.professionalTitle,
-    profile?.summary,
-    profile?.location,
-    profile?.countryCode,
-    profile?.city,
-    profile?.phone,
-    profile?.skills.length ?? 0,
-    profile?.experience.length ?? 0,
-    profile?.education.length ?? 0,
-  ].filter((value) => Boolean(value));
+  const checklist = [
+    { label: "Professional title", complete: Boolean(profile?.professionalTitle) },
+    { label: "Professional summary", complete: Boolean(profile?.summary) },
+    { label: "Location", complete: Boolean(profile?.location) },
+    { label: "Country", complete: Boolean(profile?.countryCode) },
+    { label: "City", complete: Boolean(profile?.city) },
+    { label: "Phone", complete: Boolean(profile?.phone) },
+    { label: "Skills", complete: Boolean(profile?.skills.length) },
+    { label: "Work experience", complete: Boolean(profile?.experience.length) },
+    { label: "Education", complete: Boolean(profile?.education.length) },
+  ];
 
-  const profileCompletion = Math.min(100, Math.round((completedProfileFields.length / 9) * 100));
+  const profileCompletion = Math.round((checklist.filter((item) => item.complete).length / checklist.length) * 100);
 
   const countryNames = profile?.preferences?.targetCountries ?? [];
   const targetRoles = profile?.preferences?.targetRoles ?? [];
 
   const user = await db.user.findUnique({ where: { id: userId }, select: { name: true } });
 
+  const preferences = profile?.preferences;
+
   return {
     name: user?.name ?? null,
     profileCompletion,
+    checklist,
+    profileValues: {
+      name: user?.name ?? "",
+      professionalTitle: profile?.professionalTitle ?? "",
+      summary: profile?.summary ?? "",
+      location: profile?.location ?? "",
+      countryCode: profile?.countryCode ?? "",
+      city: profile?.city ?? "",
+      phone: profile?.phone ?? "",
+    },
+    preferenceValues: {
+      targetCountries: (preferences?.targetCountries ?? []).join(", "),
+      targetRoles: (preferences?.targetRoles ?? []).join(", "),
+      remotePreference: preferences?.remotePreference ?? "",
+      sponsorshipRequired: preferences?.sponsorshipRequired ?? false,
+      relocationPreference: preferences?.relocationPreference ?? false,
+      minimumSalary: preferences?.minimumSalary ? String(preferences.minimumSalary) : "",
+      salaryCurrency: preferences?.salaryCurrency ?? "",
+      maximumApplicationsPerDay: String(preferences?.maximumApplicationsPerDay ?? 5),
+    },
+    skills: profile?.skills.map((skill) => ({ id: skill.id, name: skill.name, level: skill.level, years: skill.years })) ?? [],
+    totalExperience: profile?.experience.length ?? 0,
+    totalEducation: profile?.education.length ?? 0,
     totalApplications: applications.length,
     totalSavedJobs: savedJobs,
     totalCVs: cvs,

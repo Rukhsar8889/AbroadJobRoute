@@ -80,16 +80,31 @@ npm run typecheck
 npm run build
 ```
 
-## Local infrastructure (optional)
+## Local infrastructure
 
-The included Compose file can run PostgreSQL/pgvector, Redis, and Ollama:
+The included Compose file can run PostgreSQL/pgvector, Redis, and Ollama. Use it
+whenever the hosted database is unavailable — the application is fully usable
+against a local database.
 
 ```powershell
-docker compose up -d
+npm run db:setup   # starts PostgreSQL + Redis, applies migrations, generates the client
+npm run dev
 ```
 
-When using Aiven PostgreSQL, you normally do **not** need the local PostgreSQL
-container. Configure `DATABASE_URL` with the Aiven URI instead.
+`db:setup` expects the local `DATABASE_URL` from `.env.example`:
+
+```env
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/abroadjobroute"
+```
+
+`npm run db:up` and `npm run db:down` start and stop the containers on their
+own. When using hosted PostgreSQL (for example Aiven) you do not need the local
+container — point `DATABASE_URL` at the service URI instead.
+
+If registration or sign-in reports *"The database is unreachable"*, the
+configured `DATABASE_URL` host is not answering. Confirm the host and port
+against the provider console (a recreated Aiven service gets a new hostname), or
+switch to the local database above.
 
 ## Data and source policy
 
