@@ -168,6 +168,9 @@ model CandidateProfile {
   coverLetter           String?
   industries            String[] @default([])
   languages             String[] @default([])
+  certifications        String[] @default([])
+  projects              String[] @default([])
+  references            String[] @default([])
   profilePhotoUrl       String?
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
@@ -232,6 +235,10 @@ model CandidateExperience {
   technologies String[] @default([])
   industry     String?
   evidence     String?
+  referenceName  String?
+  referenceEmail String?
+  referencePhone String?
+  referenceRole  String?
   sortOrder    Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt

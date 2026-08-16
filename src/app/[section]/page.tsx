@@ -4,7 +4,6 @@ import { ArrowRight, CircleAlert } from "lucide-react";
 import { notFound } from "next/navigation";
 
 const pages: Record<string, { title: string; description: string; action: string; actionHref: string }> = {
-  profile: { title: "Candidate profile", description: "Your verified personal, professional, skills, experience, education, and preference records will appear here after profile onboarding is completed.", action: "Create account", actionHref: "/login" },
   "cv-studio": { title: "CV Studio", description: "Upload a master CV, review extracted facts, and create truthful country-specific tailored versions here.", action: "Set up profile", actionHref: "/profile" },
   jobs: { title: "Job intelligence", description: "Permitted job sources, user-submitted job URLs, and manual job descriptions will appear here with their actual source timestamps and evidence.", action: "Review sources", actionHref: "/settings" },
   interviews: { title: "Interviews", description: "Scheduled screening, assessment, interview, and offer records are tracked here when they are added to an application.", action: "View applications", actionHref: "/applications" },
