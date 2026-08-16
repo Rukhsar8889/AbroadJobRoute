@@ -1,6 +1,7 @@
 import { AppShell } from "@/components/app-shell";
 import { SystemStatus } from "@/components/system-status";
-import { ArrowRight, FileText, SearchCheck, Sparkles } from "lucide-react";
+import { WorkspaceSetupCta } from "@/components/workspace/workspace-setup-cta";
+import { FileText, SearchCheck, Sparkles } from "lucide-react";
 
 const firstSteps = [
   {
@@ -41,12 +42,7 @@ export default function Home() {
               into clear, evidence-based next steps. Nothing is submitted or
               claimed without your review.
             </p>
-            <a
-              href="#getting-started"
-              className="mt-8 inline-flex items-center gap-2 rounded-xl bg-teal-300 px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-teal-200 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:ring-offset-2 focus:ring-offset-slate-950"
-            >
-              Set up your career workspace <ArrowRight className="h-4 w-4" />
-            </a>
+            <WorkspaceSetupCta />
           </div>
         </section>
 
