@@ -252,6 +252,10 @@ model CandidateExperience {
   technologies String[] @default([])
   industry     String?
   evidence     String?
+  referenceName  String?
+  referenceEmail String?
+  referencePhone String?
+  referenceRole  String?
   sortOrder    Int      @default(0)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
