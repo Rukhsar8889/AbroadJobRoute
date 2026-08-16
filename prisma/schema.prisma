@@ -155,6 +155,8 @@ model CandidateProfile {
   industries            String[] @default([])
   languages             String[] @default([])
   profilePhotoUrl       String?
+  agentSettings         Json?
+  workspaceConfiguredAt DateTime?
   createdAt             DateTime @default(now())
   updatedAt             DateTime @updatedAt
   user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -175,7 +177,9 @@ model CandidatePreference {
   sponsorshipRequired        Boolean  @default(false)
   relocationPreference       Boolean  @default(false)
   minimumSalary              Int?
+  maximumSalary              Int?
   salaryCurrency             String?
+  workModels                 String[] @default([])
   employmentTypes            String[] @default([])
   minimumMatchScore          Int      @default(0)
   minimumAuthenticityScore   Int      @default(0)

@@ -1,3 +1,5 @@
+import { ToastProvider } from "@/components/toast-provider";
+import { WorkspaceProvider } from "@/components/workspace/workspace-provider";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -30,7 +32,11 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full bg-slate-50 antialiased`}
     >
-      <body className="min-h-full">{children}</body>
+      <body className="min-h-full">
+        <ToastProvider>
+          <WorkspaceProvider>{children}</WorkspaceProvider>
+        </ToastProvider>
+      </body>
     </html>
   );
 }
