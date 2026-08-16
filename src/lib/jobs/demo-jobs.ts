@@ -1,0 +1,81 @@
+import type { JobPost } from "@/lib/jobs/types";
+
+/**
+ * Development-only fixtures for rendering and layout checks of the job grid.
+ * These are NOT real job posts: they are returned only when `demo=1` is passed
+ * outside production, and the response is flagged with `is_demo_data: true`.
+ */
+export const DEMO_JOB_POSTS: JobPost[] = [
+  {
+    id: "demo-job-1",
+    designation: "Senior Full-Stack Engineer",
+    required_skills: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Prisma", "Redis", "AWS", "Docker", "GraphQL"],
+    platform_name: "LinkedIn",
+    company_name: "Northwind Labs",
+    company_logo_url: null,
+    date_posted: new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString(),
+    company_job_page_url: "https://example.com/careers/senior-full-stack-engineer",
+    platform_job_url: "https://www.linkedin.com/jobs/view/demo-1",
+    work_type: "Remote",
+    employment_type: "Full-time",
+    sponsorship_available: true,
+    location: { country: "United Kingdom", city: "London" },
+    is_currently_hiring: true,
+    ats_match_score: 88,
+    ats_breakdown: {
+      skills_score: 90,
+      role_score: 85,
+      preference_score: 80,
+      matched_skills: ["TypeScript", "React", "Next.js", "Node.js", "PostgreSQL", "Prisma"],
+      missing_skills: ["AWS", "Docker", "GraphQL", "Redis"],
+    },
+  },
+  {
+    id: "demo-job-2",
+    designation: "Backend Platform Engineer",
+    required_skills: ["Python", "FastAPI", "Kubernetes", "Terraform", "PostgreSQL"],
+    platform_name: "Naukrigulf",
+    company_name: "Gulf Digital Systems",
+    company_logo_url: null,
+    date_posted: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    company_job_page_url: "https://example.ae/careers/backend-platform-engineer",
+    platform_job_url: "https://www.naukrigulf.com/demo-2",
+    work_type: "Onsite",
+    employment_type: "Full-time",
+    sponsorship_available: true,
+    location: { country: "United Arab Emirates", city: "Dubai" },
+    is_currently_hiring: true,
+    ats_match_score: 62,
+    ats_breakdown: {
+      skills_score: 60,
+      role_score: 66,
+      preference_score: 70,
+      matched_skills: ["Python", "PostgreSQL", "Kubernetes"],
+      missing_skills: ["FastAPI", "Terraform"],
+    },
+  },
+  {
+    id: "demo-job-3",
+    designation: "Frontend Engineer (Design Systems)",
+    required_skills: ["React", "Tailwind CSS", "Storybook", "Accessibility", "Figma", "Vite"],
+    platform_name: "Indeed",
+    company_name: "Aurora Health Tech",
+    company_logo_url: null,
+    date_posted: new Date(Date.now() - 11 * 24 * 60 * 60 * 1000).toISOString(),
+    company_job_page_url: "https://example.com.au/jobs/frontend-engineer",
+    platform_job_url: "https://au.indeed.com/viewjob?jk=demo-3",
+    work_type: "Hybrid",
+    employment_type: "Contract",
+    sponsorship_available: false,
+    location: { country: "Australia", city: "Melbourne" },
+    is_currently_hiring: false,
+    ats_match_score: 41,
+    ats_breakdown: {
+      skills_score: 40,
+      role_score: 50,
+      preference_score: 33,
+      matched_skills: ["React", "Tailwind CSS"],
+      missing_skills: ["Storybook", "Accessibility", "Figma", "Vite"],
+    },
+  },
+];

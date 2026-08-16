@@ -6,7 +6,6 @@ import { notFound } from "next/navigation";
 const pages: Record<string, { title: string; description: string; action: string; actionHref: string }> = {
   profile: { title: "Candidate profile", description: "Your verified personal, professional, skills, experience, education, and preference records will appear here after profile onboarding is completed.", action: "Create account", actionHref: "/login" },
   "cv-studio": { title: "CV Studio", description: "Upload a master CV, review extracted facts, and create truthful country-specific tailored versions here.", action: "Set up profile", actionHref: "/profile" },
-  jobs: { title: "Job intelligence", description: "Permitted job sources, user-submitted job URLs, and manual job descriptions will appear here with their actual source timestamps and evidence.", action: "Review sources", actionHref: "/settings" },
   applications: { title: "Applications", description: "Your saved opportunities, approved application preparations, and state-change timeline will appear here.", action: "Explore jobs", actionHref: "/jobs" },
   interviews: { title: "Interviews", description: "Scheduled screening, assessment, interview, and offer records are tracked here when they are added to an application.", action: "View applications", actionHref: "/applications" },
   analytics: { title: "Career analytics", description: "Metrics will be calculated from your real applications and job outcomes; no demo conversion rates are displayed.", action: "View applications", actionHref: "/applications" },
