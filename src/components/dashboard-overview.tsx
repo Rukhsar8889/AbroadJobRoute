@@ -1,8 +1,9 @@
 "use client";
 
 import { BarChart3, BriefcaseBusiness, CheckCircle2, Clock3, Sparkles } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { DashboardCard, JobMatchCard } from "@/components/dashboard-card";
+import { PreferencesForm, ProfileQuickForm, RecordQuickForm, SkillsForm } from "@/components/dashboard-forms";
 import type { DashboardMatch, DashboardSummary } from "@/lib/dashboard";
 
 const priorities = [
@@ -11,6 +12,18 @@ const priorities = [
   { id: "review", label: "Review" },
   { id: "urgent", label: "Urgent" },
 ] as const;
+
+function Tile({ icon, label, value, hint }: { icon: ReactNode; label: string; value: string; hint: string }) {
+  return (
+    <div className="rounded-xl bg-slate-50 p-4">
+      <div className="flex items-center gap-2 text-slate-600">
+        {icon} <span className="text-sm font-medium">{label}</span>
+      </div>
+      <p className="mt-3 text-2xl font-semibold text-slate-950">{value}</p>
+      <p className="mt-1 text-xs text-teal-700">{hint}</p>
+    </div>
+  );
+}
 
 export function DashboardOverview({ summary, matches }: { summary: DashboardSummary; matches: DashboardMatch[] }) {
   const [focus, setFocus] = useState<(typeof priorities)[number]["id"]>("all");
@@ -26,6 +39,8 @@ export function DashboardOverview({ summary, matches }: { summary: DashboardSumm
     { label: "Matches", value: `${summary.totalMatches}` },
   ];
 
+  const checklistDetails = summary.checklist.map((item) => ({ label: item.label, value: item.complete ? "Complete" : "Missing" }));
+
   const recentActionsDetails = [
     { label: "Profile completion", value: `${summary.profileCompletion}%` },
     { label: "Target countries", value: summary.countries.length ? summary.countries.join(", ") : "Not set" },
@@ -35,9 +50,30 @@ export function DashboardOverview({ summary, matches }: { summary: DashboardSumm
   return (
     <div className="space-y-6">
       <section className="grid gap-4 md:grid-cols-3">
-        <DashboardCard title="Open matches" value={String(summary.totalMatches)} detail="available for review" details={applicationPipelineDetails} />
-        <DashboardCard title="Applications" value={String(summary.totalApplications)} detail="tracking across stages" details={applicationPipelineDetails} />
-        <DashboardCard title="Documents" value={String(summary.totalCVs)} detail="country-tailored CVs prepared" details={[{ label: "Master CV", value: "Ready" }, { label: "Tailored CV", value: "Drafted" }]} />
+        <DashboardCard
+          title="Open matches"
+          value={String(summary.totalMatches)}
+          detail="available for review"
+          details={applicationPipelineDetails}
+          formTitle="Job preferences used for matching"
+          form={<PreferencesForm initial={summary.preferenceValues} />}
+        />
+        <DashboardCard
+          title="Applications"
+          value={String(summary.totalApplications)}
+          detail="tracking across stages"
+          details={applicationPipelineDetails}
+          formTitle="Application limits and targets"
+          form={<PreferencesForm initial={summary.preferenceValues} />}
+        />
+        <DashboardCard
+          title="Documents"
+          value={String(summary.totalCVs)}
+          detail="country-tailored CVs prepared"
+          details={[{ label: "Work experience entries", value: String(summary.totalExperience) }, { label: "Education entries", value: String(summary.totalEducation) }]}
+          formTitle="Add education used by CV generation"
+          form={<RecordQuickForm type="education" />}
+        />
       </section>
 
       <section className="rounded-2xl border bg-white p-5 shadow-sm">
@@ -61,22 +97,38 @@ export function DashboardOverview({ summary, matches }: { summary: DashboardSumm
         </div>
 
         <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-          <div className="rounded-xl bg-slate-50 p-4">
-            <div className="flex items-center gap-2 text-slate-600"><Sparkles className="h-4 w-4 text-teal-700" /> <span className="text-sm font-medium">Profile completion</span></div>
-            <p className="mt-3 text-2xl font-semibold text-slate-950">{summary.profileCompletion}%</p>
-          </div>
-          <div className="rounded-xl bg-slate-50 p-4">
-            <div className="flex items-center gap-2 text-slate-600"><BriefcaseBusiness className="h-4 w-4 text-teal-700" /> <span className="text-sm font-medium">Saved roles</span></div>
-            <p className="mt-3 text-2xl font-semibold text-slate-950">{summary.totalSavedJobs}</p>
-          </div>
-          <div className="rounded-xl bg-slate-50 p-4">
-            <div className="flex items-center gap-2 text-slate-600"><Clock3 className="h-4 w-4 text-teal-700" /> <span className="text-sm font-medium">In review</span></div>
-            <p className="mt-3 text-2xl font-semibold text-slate-950">{summary.applicationStatusCounts.SCREENING ?? 0}</p>
-          </div>
-          <div className="rounded-xl bg-slate-50 p-4">
-            <div className="flex items-center gap-2 text-slate-600"><CheckCircle2 className="h-4 w-4 text-teal-700" /> <span className="text-sm font-medium">Ready for submission</span></div>
-            <p className="mt-3 text-2xl font-semibold text-slate-950">{summary.applicationStatusCounts.APPLICATION_READY ?? 0}</p>
-          </div>
+          <DashboardCard
+            title="Profile completion"
+            details={checklistDetails}
+            formTitle="Complete your profile"
+            form={<ProfileQuickForm initial={summary.profileValues} />}
+          >
+            <Tile icon={<Sparkles className="h-4 w-4 text-teal-700" />} label="Profile completion" value={`${summary.profileCompletion}%`} hint="Click to complete" />
+          </DashboardCard>
+          <DashboardCard
+            title="Skills"
+            details={[{ label: "Skills on profile", value: String(summary.skills.length) }, { label: "Saved roles", value: String(summary.totalSavedJobs) }]}
+            formTitle="Add a skill"
+            form={<SkillsForm skills={summary.skills} />}
+          >
+            <Tile icon={<BriefcaseBusiness className="h-4 w-4 text-teal-700" />} label="Skills" value={String(summary.skills.length)} hint="Click to add" />
+          </DashboardCard>
+          <DashboardCard
+            title="Work experience"
+            details={[{ label: "Experience entries", value: String(summary.totalExperience) }, { label: "In review", value: String(summary.applicationStatusCounts.SCREENING ?? 0) }]}
+            formTitle="Add work experience"
+            form={<RecordQuickForm type="experience" />}
+          >
+            <Tile icon={<Clock3 className="h-4 w-4 text-teal-700" />} label="Work experience" value={String(summary.totalExperience)} hint="Click to add" />
+          </DashboardCard>
+          <DashboardCard
+            title="Education"
+            details={[{ label: "Education entries", value: String(summary.totalEducation) }, { label: "Ready for submission", value: String(summary.applicationStatusCounts.APPLICATION_READY ?? 0) }]}
+            formTitle="Add education"
+            form={<RecordQuickForm type="education" />}
+          >
+            <Tile icon={<CheckCircle2 className="h-4 w-4 text-teal-700" />} label="Education" value={String(summary.totalEducation)} hint="Click to add" />
+          </DashboardCard>
         </div>
       </section>
 
@@ -94,7 +146,7 @@ export function DashboardOverview({ summary, matches }: { summary: DashboardSumm
       </section>
 
       <section className="grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
-        <DashboardCard title="Application pipeline" details={applicationPipelineDetails}>
+        <DashboardCard title="Application pipeline" details={applicationPipelineDetails} formTitle="Complete your profile" form={<ProfileQuickForm initial={summary.profileValues} />}>
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="font-semibold text-slate-900">Application pipeline</h3>
@@ -104,7 +156,7 @@ export function DashboardOverview({ summary, matches }: { summary: DashboardSumm
           </div>
         </DashboardCard>
 
-        <DashboardCard title="Recent actions" details={recentActionsDetails}>
+        <DashboardCard title="Recent actions" details={recentActionsDetails} formTitle="Update your job preferences" form={<PreferencesForm initial={summary.preferenceValues} />}>
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="font-semibold text-slate-900">Recent actions</h3>
