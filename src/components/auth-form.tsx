@@ -10,9 +10,15 @@ export function AuthForm() {
   async function submit(formData: FormData) { 
     setLoading(true); setError(null);
     const payload = Object.fromEntries(formData);
-    const response = await fetch(`/api/auth/${mode === "register" ? "register" : "login"}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
-    const result = (await response.json()) as { error?: string };
-    if (!response.ok) { setError(result.error ?? "Unable to continue. Please try again."); setLoading(false); return; }
+    let response: Response;
+    try {
+      response = await fetch(`/api/auth/${mode === "register" ? "register" : "login"}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
+    } catch {
+      setError("Could not reach the server. Check your connection and try again."); setLoading(false); return;
+    }
+    let result: { error?: string } = {};
+    try { result = (await response.json()) as { error?: string }; } catch { result = {}; }
+    if (!response.ok) { setError(result.error ?? `Unable to continue (server error ${response.status}). Please try again.`); setLoading(false); return; }
     window.location.assign("/dashboard");
   }
   return <div className="mx-auto w-full max-w-md rounded-3xl border bg-white 
