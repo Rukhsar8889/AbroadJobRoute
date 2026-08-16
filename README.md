@@ -91,6 +91,31 @@ docker compose up -d
 When using Aiven PostgreSQL, you normally do **not** need the local PostgreSQL
 container. Configure `DATABASE_URL` with the Aiven URI instead.
 
+## Candidate profile and job application sync
+
+A signed-in candidate opens **Applications**, selects an open position, and lands
+on `/apply/<jobId>`. The form is pre-filled from the stored candidate profile and
+every submission upserts that profile, so the next application starts from the
+latest data.
+
+- `GET /api/candidate/profile` — current user's profile values used for pre-filling
+- `POST /api/applications/submit` — multipart submission: validates the form,
+  stores the PDF resume, upserts `CandidateProfile`, upserts the `Application`
+  (status `APPLIED`), and records an `ApplicationEvent` in one transaction
+- `GET /api/candidate/resume/<fileId>` — streams the signed-in user's stored resume
+
+Resumes are written to `DOCUMENT_STORAGE_PATH` (default `./.local/storage`) under
+`resumes/<userId>/`, are limited to 5 MB, and must be real PDF files.
+
+Open positions come from ingested `Job` records with status `ACTIVE`; when no
+source has synced, the page says so rather than showing invented positions. For
+local development only, `prisma/seeds/dev-open-positions.sql` inserts two clearly
+labelled `DEV SEED` positions:
+
+```powershell
+psql "$env:DATABASE_URL" -f prisma/seeds/dev-open-positions.sql
+```
+
 ## Data and source policy
 
 Job ingestion is limited to user-submitted URLs, official APIs, permitted feeds,

@@ -81,6 +81,13 @@ enum ApplicationStatus {
   BLOCKED
 }
 
+enum ExperienceLevel {
+  ENTRY_LEVEL
+  MID_LEVEL
+  SENIOR_LEVEL
+  OTHER
+}
+
 enum CVKind {
   MASTER
   TAILORED
@@ -144,6 +151,9 @@ model Session {
 model CandidateProfile {
   id                    String   @id @default(cuid())
   userId                String   @unique
+  firstName             String?
+  lastName              String?
+  email                 String?
   professionalTitle     String?
   summary               String?
   location              String?
@@ -152,6 +162,10 @@ model CandidateProfile {
   phone                 String?
   totalExperienceMonths Int?
   seniority             String?
+  experienceLevel       ExperienceLevel?
+  resumeUrl             String?
+  resumeFileName        String?
+  coverLetter           String?
   industries            String[] @default([])
   languages             String[] @default([])
   profilePhotoUrl       String?
@@ -505,8 +519,14 @@ model Application {
   userId           String
   jobId            String
   cvVersionId      String?           @unique
+  experienceLevel  ExperienceLevel?
+  resumeUrl        String?
+  resumeFileName   String?
   coverLetter      String?
+  earliestStartDate DateTime?
+  privacyConsent   Boolean           @default(false)
   status           ApplicationStatus @default(DISCOVERED)
+  submittedAt      DateTime?
   appliedAt        DateTime?
   lastUpdatedAt    DateTime          @updatedAt
   nextAction       String?
